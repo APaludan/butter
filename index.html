@@ -6,45 +6,24 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>Er det butter?</title>
         <link rel="shortcut icon" type="image/x-icon" href="imgs/favicon.ico" />
+        <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
         <link rel="stylesheet" href="style.css" />
         <link rel="manifest" href="manifest.json" />
     </head>
 
     <body>
-        <div class="container">
-            <div
-                style="
-                    display: flex;
-                    justify-content: space-between;
-                    justify-items: center;
-                "
-            >
-                <div
-                    style="
-                        display: flex;
-                        justify-content: space-evenly;
-                        justify-items: center;
-                    "
-                >
-                    <h1>🧈🧈</h1>
-                    <h1>🧈🧈</h1>
-                </div>
+        <header>
+            <canvas id="water" aria-hidden="true"></canvas>
+            <div class="title">
+                <span class="butter" aria-hidden="true">🧈🧈🧈🧈</span>
                 <div>
                     <h1>Er det butter?</h1>
+                    <p>Aalborg Cable Park</p>
                 </div>
-                <div
-                    style="
-                        display: flex;
-                        justify-content: space-evenly;
-                        justify-items: center;
-                    "
-                >
-                    <h1>🧈🧈</h1>
-                    <h1>🧈🧈</h1>
-                </div>
+                <span class="butter" aria-hidden="true">🧈🧈🧈🧈</span>
             </div>
-            <h2 class="center-text">Aalborg Cable Park</h2>
-
+        </header>
+        <div class="container">
             <div class="info">
                 <div
                     style="
@@ -53,7 +32,10 @@
                         align-items: center;
                     "
                 >
-                    <img src="imgs/sunrise.svg" class="sun-img" />
+                    <picture>
+                        <source srcset="imgs/sunrise_dark.svg" media="(prefers-color-scheme: dark)" />
+                        <img src="imgs/sunrise.svg" class="sun-img" />
+                    </picture>
                     <p id="sunrise">&#8203;</p>
                 </div>
                 <div
@@ -63,7 +45,10 @@
                         align-items: center;
                     "
                 >
-                    <img src="imgs/sunset.svg" class="sun-img" />
+                    <picture>
+                        <source srcset="imgs/sunset_dark.svg" media="(prefers-color-scheme: dark)" />
+                        <img src="imgs/sunset.svg" class="sun-img" />
+                    </picture>
                     <p id="sunset">&#8203;</p>
                 </div>
                 <div
@@ -98,6 +83,7 @@
             <div id="status-messages"></div>
         </div>
         <script src="js/suncalc/suncalc.js"></script>
+        <script src="js/water.js"></script>
         <script src="js/script.js"></script>
     </body>
 </html>

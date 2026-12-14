@@ -255,6 +255,7 @@ function calcButter(wind, direction) {
 
 async function init() {
     UI.setSunTimes();
+    const water = new Water(document.getElementById("water"));
 
     WeatherService.fetchWaterTemp()
         .then((data) => UI.setWaterTemp(data.features[0].properties.value))
@@ -268,6 +269,7 @@ async function init() {
                 fragment.appendChild(UI.createDayTable(day, i));
             });
             document.getElementById("tableDiv").appendChild(fragment);
+            if (forecast.length) water.setScore(forecast[0][0].score);
 
             document.getElementById("footer").className = "transition";
         })
