@@ -1,7 +1,48 @@
+@font-face {
+    font-family: 'Inter';
+    src: url('fonts/inter.woff2') format('woff2');
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+:root {
+    color-scheme: light dark;
+    --text: rgb(55, 55, 55);
+    --background: rgb(245, 245, 245);
+    --sticky: #f5f5f5e3;
+    --line: #e1e1e1;
+    --hover: #e9e9e9;
+    --footer-line: #353535;
+    --error: indianred;
+}
+
+/* follows the device setting. The header looks the same in both modes */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --text: #dde1e8;
+        --background: #12161e;
+        --sticky: #12161ee3;
+        --line: #2a303c;
+        --hover: #1e2430;
+        --footer-line: #6b7382;
+        --error: #ee8080;
+    }
+
+    /* black icons turn white, the blue raindrops stay blue */
+    td img {
+        filter: invert(1) hue-rotate(180deg);
+    }
+
+    /* lift the score colors so they are readable on the dark background */
+    td:last-child {
+        filter: brightness(1.4);
+    }
+}
+
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: rgb(55, 55, 55);
-    background-color: rgb(245, 245, 245);
+    color: var(--text);
+    background-color: var(--background);
 }
 
 html,
@@ -12,7 +53,7 @@ body {
 h4 {
     position: sticky;
     top: 0px;
-    background-color: #f5f5f5e3;
+    background-color: var(--sticky);
     z-index: 10;
     padding: 10px 0px;
 }
@@ -60,11 +101,11 @@ td {
 }
 
 th {
-    border-bottom: 1px solid #E1E1E1;
+    border-bottom: 1px solid var(--line);
 }
 
 tr:not(:last-child) {
-    border-bottom: 1px solid #E1E1E1;
+    border-bottom: 1px solid var(--line);
 }
 
 th:first-child,
@@ -79,9 +120,8 @@ td:last-child {
 }
 
 tbody tr:hover {
-    background-color: #e9e9e9;
+    background-color: var(--hover);
 }
-
 
 tbody tr:not(:hover) {
     transition-duration: 100ms;
@@ -109,10 +149,6 @@ tbody tr:not(:hover) {
     justify-content: space-evenly;
     align-items: baseline;
     width: 100%;
-}
-
-h1 {
-    text-align: center;
 }
 
 .transition {
@@ -186,6 +222,87 @@ button {
     justify-content: space-between;
 }
 
+header {
+    display: flow-root;
+    position: relative;
+    /* cancel the body margin so the water reaches the edges */
+    margin: -8px -8px 20px;
+    padding-bottom: 130px;
+    color: white;
+}
+
+#water {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* phones: butter in a row above the title. wide screens: butter on both sides */
+.title {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 26px 16px 0;
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+}
+
+.title > div {
+    order: 1;
+    flex-basis: 100%;
+}
+
+.title h1 {
+    margin: 10px 0 0;
+    font-size: clamp(2rem, 11.5vw, 5.25rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    color: #ffe070;
+}
+
+.title p {
+    margin: 10px 0 0;
+    font-size: clamp(1.125rem, 4.6vw, 1.625rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.butter {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+}
+
+@media (min-width: 1060px) {
+    .title {
+        flex-wrap: nowrap;
+        gap: 36px;
+    }
+
+    .title > div {
+        order: 0;
+        flex-basis: auto;
+    }
+
+    .title h1 {
+        margin-top: 0;
+    }
+
+    .butter {
+        font-size: 2.25rem;
+        line-height: 5.25rem;
+    }
+}
+
+picture {
+    display: contents;
+}
+
 .sun-img {
     height: 60px;
     margin-bottom: -25px;
@@ -193,11 +310,7 @@ button {
 
 .cc {
     padding-top: 10px;
-    border-top: 1px dashed #353535;
-}
-
-.center-text {
-    text-align: center;
+    border-top: 1px dashed var(--footer-line);
 }
 
 .spinner {
@@ -213,14 +326,13 @@ button {
 }
 
 .error {
-    color: indianred;
+    color: var(--error);
 }
 
 @keyframes spin {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
 }
-
 
 #status-messages {
     display: flex;
