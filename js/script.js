@@ -97,8 +97,8 @@ class WeatherService {
 
             const rain =
                 item.data.next_1_hours?.details?.precipitation_amount ??
-                item.data.next_6_hours?.details?.precipitation_amount / 6.0 ??
-                0;
+                (item.data.next_6_hours?.details?.precipitation_amount ?? 0) /
+                    6.0;
 
             const details = item.data.instant.details;
             const hour = new ForecastHour(
