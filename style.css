@@ -225,8 +225,9 @@ button {
 header {
     display: flow-root;
     position: relative;
-    /* cancel the body margin so the water reaches the edges */
-    margin: -8px -8px 20px;
+    /* top and sides: cancel the body margin so the water reaches the edges.
+       bottom: move the next row up into the space kept free for high waves */
+    margin: -8px -8px -12px;
     padding-bottom: 130px;
     color: white;
 }
